@@ -210,7 +210,7 @@ function App() {
   return (
     <div className="admin-shell">
       <aside className="sidebar">
-        <a className="brand" href="/admin/"><span className="brand-mark small">S</span><span>super<span className="brand-light">apps</span><small>ISP MANAGEMENT</small></span></a>
+        <a className="brand" href={import.meta.env.BASE_URL}><span className="brand-mark small">S</span><span>super<span className="brand-light">apps</span><small>ISP MANAGEMENT</small></span></a>
         <div className="tenant-picker">
           <span className="tenant-avatar">{(tenant?.name || 'N').slice(0, 1)}</span>
           <span><strong>{tenant?.name || 'Carregando…'}</strong><small>Provedor ativo</small></span>

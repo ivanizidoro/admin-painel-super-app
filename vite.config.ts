@@ -1,11 +1,13 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
+const isVercel = process.env.VERCEL === '1';
+
 export default defineConfig({
   plugins: [react()],
-  base: '/admin/',
+  base: isVercel ? '/' : '/admin/',
   build: {
-    outDir: '../../api/dist/admin',
+    outDir: isVercel ? 'dist' : '../../api/dist/admin',
     emptyOutDir: true
   },
   server: {

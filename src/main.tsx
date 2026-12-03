@@ -3,8 +3,9 @@ import { createRoot } from 'react-dom/client';
 import PlatformAdmin from './PlatformAdmin';
 import './styles.css';
 
-if (window.location.pathname === '/admin' || window.location.pathname === '/admin/') {
-  window.history.replaceState(null, '', '/admin/platform');
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
+if (basePath && (window.location.pathname === basePath || window.location.pathname === `${basePath}/`)) {
+  window.history.replaceState(null, '', `${basePath}/platform`);
 }
 
 createRoot(document.getElementById('root')!).render(
