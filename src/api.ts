@@ -1,5 +1,11 @@
 import { portugueseErrorMessage } from './errorMessages';
 
+const API_BASE_URL = (import.meta.env.VITE_API_URL || 'https://superapp.shardweb.app').replace(/\/+$/, '');
+
+export function apiUrl(path: string): string {
+  return new URL(path, `${API_BASE_URL}/`).toString();
+}
+
 export type SessionUser = {
   id: string;
   name: string;
@@ -15,9 +21,9 @@ export type Tenant = {
   status: string;
 };
 
-export async function fetchApi(input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
+export async function fetchApi(path: string, init?: RequestInit): Promise<Response> {
   try {
-    return await fetch(input, init);
+    return await fetch(apiUrl(path), init);
   } catch {
     throw new Error(portugueseErrorMessage(undefined, 'Failed to fetch'));
   }

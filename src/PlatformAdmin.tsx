@@ -1,7 +1,7 @@
 import { FormEvent, useCallback, useEffect, useRef, useState } from 'react';
 import { io, type Socket } from 'socket.io-client';
 import PasswordField from './PasswordField';
-import { fetchApi } from './api';
+import { apiUrl, fetchApi } from './api';
 import { portugueseErrorMessage } from './errorMessages';
 import { getFeatureLabel } from './featureLabels';
 import { getConfigItemLabel, localizeAppConfigTitles } from './appConfigLabels';
@@ -455,7 +455,7 @@ export default function PlatformAdmin() {
       || !tokens?.user.tenantId
       || !['TENANT_ADMIN', 'SUPPORT_MANAGER', 'ATTENDANT'].includes(tokens.user.role)
     ) return;
-    const socket = io(`${window.location.origin}/api/v1/chat`, {
+    const socket = io(apiUrl('/api/v1/chat'), {
       path: '/socket.io',
       autoConnect: false,
       auth: (callback) => {
